@@ -1,8 +1,10 @@
 import { useState } from "react";
 import "./TodoList.css";
 import TodoItem from "./TodoItem";
+import { useTodoStore } from '../contexts/todo/TodoContext'
 
-const TodoList = ({todos, onUpdate, onDelete}) => {
+const TodoList = () => {
+  const {todos}=useTodoStore()
   const [search, setSearch] = useState("")
 
   const onChangeSearch = (e) => {
@@ -29,7 +31,7 @@ const TodoList = ({todos, onUpdate, onDelete}) => {
         placeholder="책 제목으로 검색" />
       <div className="todos-wrapper">
         {filteredTodos.map((todo)=>{
-            return <TodoItem key={todo.id} {...todo} onUpdate={onUpdate} onDelete={onDelete}/>
+            return <TodoItem key={todo.id} {...todo} />
         })}
       </div>
     </div>
