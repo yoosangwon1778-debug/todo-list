@@ -42,6 +42,7 @@
     border: 1px solid #D9C7AE;
     border-radius: 6px;
     background-color: #FFFFFF;
+    min-width: 0;
 }
 
 .btns-wrap {
