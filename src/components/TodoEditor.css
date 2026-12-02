@@ -1,20 +1,33 @@
 .Editor {
+  margin: 0 30px;
   display: flex;
   gap: 10px;
 }
 
 .Editor input {
   flex: 1;
-  padding: 15px;
-  border: 1px solid rgb(220, 220, 220);
-  border-radius: 5px;
+  padding: 14px;
+  border: 1px solid #D9C7AE;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+}
+
+.Editor input:focus {
+  outline: none;
+  border-color: #5C3A21;
 }
 
 .Editor button {
   cursor: pointer;
   width: 80px;
   border: none;
-  background-color: #8B5E3C;
-  color: white;
-  border-radius: 5px;
+  border-radius: 8px;
+  background-color: #5C3A21;
+  color: #F3E9DC;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.Editor button:hover {
+  background-color: #3E2614;
 }

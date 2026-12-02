@@ -1,27 +1,31 @@
 .TodoList {
+  margin: 0 30px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .TodoList > h4 {
-  color: #8B5E3C;
+  margin: 10px 0 0;
+  font-size: 18px;
+  color: #5C3A21;
 }
 
 .TodoList > input {
   width: 100%;
   border: none;
-  border-bottom: 1px solid rgb(220, 220, 220);
-  padding: 15px 0px;
+  border-bottom: 1px dashed #B9A587;
+  padding: 12px 0;
+  background-color: transparent;
 }
 
 .TodoList > input:focus {
   outline: none;
-  border-bottom: 1px solid #8B5E3C;
+  border-bottom: 1px solid #5C3A21;
 }
 
 .TodoList .todos-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }

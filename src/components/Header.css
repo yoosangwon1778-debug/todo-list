@@ -1,7 +1,18 @@
-.Header > h1 {
-  color: #8B5E3C;
+.Header {
+  background-color: #5C3A21;
+  padding: 28px 30px 24px;
+  border-bottom: 8px solid #3E2614;
 }
 
 .Header > h3 {
-  color: #8B5E3C;
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #E8C9A0;
+}
+
+.Header > h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 1px;
+  color: #F3E9DC;
 }

@@ -1,3 +1,9 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background-color: #FBF7F1;
+  margin: 0;
+  background-color: #EFE6D8;
+  color: #3B2A1E;
 }

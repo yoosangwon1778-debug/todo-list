@@ -1,0 +1,685 @@
+읽을 책 목록 - 책장 디자인 코드 (my-todo 브랜치, 2026-11-26)
+기능(jsx)은 그대로, 아래 파일만 바꿈 (글꼴 없음, 1·2·3·6 줄인 버전)
+
+==================================================
+index.html
+==================================================
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>읽을 책 목록</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+==================================================
+src/index.css
+==================================================
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #EFE6D8;
+  color: #3B2A1E;
+}
+
+==================================================
+src/App.css
+==================================================
+.App {
+  width: 520px;
+  margin: 40px auto;
+  padding-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #FFFDF8;
+  border: 1px solid #D9C7AE;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+==================================================
+src/components/Header.css
+==================================================
+.Header {
+  background-color: #5C3A21;
+  padding: 28px 30px 24px;
+  border-bottom: 8px solid #3E2614;
+}
+
+.Header > h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #E8C9A0;
+}
+
+.Header > h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 1px;
+  color: #F3E9DC;
+}
+
+==================================================
+src/components/TodoEditor.css
+==================================================
+.Editor {
+  margin: 0 30px;
+  display: flex;
+  gap: 10px;
+}
+
+.Editor input {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #D9C7AE;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+}
+
+.Editor input:focus {
+  outline: none;
+  border-color: #5C3A21;
+}
+
+.Editor button {
+  cursor: pointer;
+  width: 80px;
+  border: none;
+  border-radius: 8px;
+  background-color: #5C3A21;
+  color: #F3E9DC;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.Editor button:hover {
+  background-color: #3E2614;
+}
+
+==================================================
+src/components/TodoList.css
+==================================================
+.TodoList {
+  margin: 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.TodoList > h4 {
+  margin: 10px 0 0;
+  font-size: 18px;
+  color: #5C3A21;
+}
+
+.TodoList > input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px dashed #B9A587;
+  padding: 12px 0;
+  background-color: transparent;
+}
+
+.TodoList > input:focus {
+  outline: none;
+  border-bottom: 1px solid #5C3A21;
+}
+
+.TodoList .todos-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+==================================================
+src/components/TodoItem.css
+==================================================
+.TodoItem {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background-color: #FBF5EC;
+    border: 1px solid #E8DCCB;
+    border-left: 10px solid #B5523B;
+    border-radius: 4px 10px 10px 4px;
+    transition: transform 0.2s;
+}
+
+.TodoItem:hover {
+    transform: translateX(6px);
+}
+
+.TodoItem:nth-child(odd) {
+    border-left-color: #B5523B;
+}
+.TodoItem:nth-child(even) {
+    border-left-color: #4F7A5A;
+}
+
+.TodoItem input[type="checkbox"]{
+    cursor: pointer;
+    width: 18px;
+    height: 18px;
+    accent-color: #5C3A21;
+}
+.TodoItem .content {
+    flex: 1;
+    font-size: 16px;
+}
+.TodoItem .date {
+    font-size: 13px;
+    color: #8A7663;
+}
+
+.TodoItem input.content,
+.TodoItem input.date {
+    padding: 6px 8px;
+    border: 1px solid #D9C7AE;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+}
+
+.btns-wrap {
+    display: flex;
+    gap: 6px;
+}
+.btns-wrap button {
+    cursor: pointer;
+    font-size: 13px;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: #FFFFFF;
+}
+.updateBtn {
+    background-color: #5C3A21;
+}
+.deleteBtn {
+    background-color: #B5523B;
+}
+
+.TodoItem.isDone {
+    border-left-color: #C8BBA8;
+    background-color: #F4EFE7;
+}
+.TodoItem.isDone .content,
+.TodoItem.isDone .date {
+    color: #aaa;
+    text-decoration: line-through;
+}
+.TodoItem.isDone input[type="checkbox"] {
+    accent-color: #aaa;
+}
+
+==================================================
+바뀐 줄만 보기 (git diff, - 지운 줄 / + 추가한 줄)
+==================================================
+diff --git a/index.html b/index.html
+index 3f58a3f..1fbc41a 100644
+--- a/index.html
++++ b/index.html
+@@ -1,5 +1,5 @@
+ <!doctype html>
+-<html lang="en">
++<html lang="ko">
+   <head>
+     <meta charset="UTF-8" />
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+diff --git a/src/App.css b/src/App.css
+index a9c6ca2..8bc284b 100644
+--- a/src/App.css
++++ b/src/App.css
+@@ -1,12 +1,12 @@
+ .App {
+-  width: 500px;
+-  margin: 0 auto;
++  width: 520px;
++  margin: 40px auto;
++  padding-bottom: 30px;
+   display: flex;
+   flex-direction: column;
+-  gap: 10px;
+-  background-color: #FFFFFF;
+-  margin: 40px auto;
+-  padding: 30px;
+-  border: 1px solid #E8DCCB;
++  gap: 20px;
++  background-color: #FFFDF8;
++  border: 1px solid #D9C7AE;
+   border-radius: 16px;
++  overflow: hidden;
+ }
+diff --git a/src/components/Header.css b/src/components/Header.css
+index 9fbf3c2..3c1e1b5 100644
+--- a/src/components/Header.css
++++ b/src/components/Header.css
+@@ -1,7 +1,18 @@
+-.Header > h1 {
+-  color: #8B5E3C;
++.Header {
++  background-color: #5C3A21;
++  padding: 28px 30px 24px;
++  border-bottom: 8px solid #3E2614;
+ }
+ 
+ .Header > h3 {
+-  color: #8B5E3C;
++  margin: 0 0 6px;
++  font-size: 16px;
++  color: #E8C9A0;
++}
++
++.Header > h1 {
++  margin: 0;
++  font-size: 30px;
++  letter-spacing: 1px;
++  color: #F3E9DC;
+ }
+diff --git a/src/components/TodoEditor.css b/src/components/TodoEditor.css
+index 21bf5b2..a8e2a35 100644
+--- a/src/components/TodoEditor.css
++++ b/src/components/TodoEditor.css
+@@ -1,20 +1,33 @@
+ .Editor {
++  margin: 0 30px;
+   display: flex;
+   gap: 10px;
+ }
+ 
+ .Editor input {
+   flex: 1;
+-  padding: 15px;
+-  border: 1px solid rgb(220, 220, 220);
+-  border-radius: 5px;
++  padding: 14px;
++  border: 1px solid #D9C7AE;
++  border-radius: 8px;
++  background-color: #FFFFFF;
++}
++
++.Editor input:focus {
++  outline: none;
++  border-color: #5C3A21;
+ }
+ 
+ .Editor button {
+   cursor: pointer;
+   width: 80px;
+   border: none;
+-  background-color: #8B5E3C;
+-  color: white;
+-  border-radius: 5px;
++  border-radius: 8px;
++  background-color: #5C3A21;
++  color: #F3E9DC;
++  font-weight: 700;
++  transition: background-color 0.2s;
++}
++
++.Editor button:hover {
++  background-color: #3E2614;
+ }
+diff --git a/src/components/TodoItem.css b/src/components/TodoItem.css
+index dccacf2..c5ce810 100644
+--- a/src/components/TodoItem.css
++++ b/src/components/TodoItem.css
+@@ -1,52 +1,77 @@
+ .TodoItem {
+     display: flex;
+     align-items: center;
+-    gap: 20px;
+-    padding-bottom: 20px;
+-    border-bottom: 1px solid rgb(240,240,240);
++    gap: 14px;
++    padding: 14px 16px;
++    background-color: #FBF5EC;
++    border: 1px solid #E8DCCB;
++    border-left: 10px solid #B5523B;
++    border-radius: 4px 10px 10px 4px;
++    transition: transform 0.2s;
+ }
+ 
+-.TodoItem input{
++.TodoItem:hover {
++    transform: translateX(6px);
+ }
++
++.TodoItem:nth-child(odd) {
++    border-left-color: #B5523B;
++}
++.TodoItem:nth-child(even) {
++    border-left-color: #4F7A5A;
++}
++
+ .TodoItem input[type="checkbox"]{
+     cursor: pointer;
+     width: 18px;
+     height: 18px;
+-    accent-color: #8B5E3C;
++    accent-color: #5C3A21;
+ }
+ .TodoItem .content {
+     flex: 1;
++    font-size: 16px;
+ }
+ .TodoItem .date {
+-    font-size: 14px;
+-    color: gray;
++    font-size: 13px;
++    color: #8A7663;
++}
++
++.TodoItem input.content,
++.TodoItem input.date {
++    padding: 6px 8px;
++    border: 1px solid #D9C7AE;
++    border-radius: 6px;
++    background-color: #FFFFFF;
+ }
++
+ .btns-wrap {
+     display: flex;
+-    gap: 10px;
++    gap: 6px;
+ }
+ .btns-wrap button {
+     cursor: pointer;
+-    font-size: 14px;
++    font-size: 13px;
+     border: none;
+-    border-radius: 5px;
++    border-radius: 6px;
+     padding: 5px 10px;
+-    color: #fff;
++    color: #FFFFFF;
+ }
+ .updateBtn {
+-    background-color: rgb(83 180 45);
++    background-color: #5C3A21;
+ }
+ .deleteBtn {
+-    background-color: rgb(219 48 48);
++    background-color: #B5523B;
++}
++
++.TodoItem.isDone {
++    border-left-color: #C8BBA8;
++    background-color: #F4EFE7;
+ }
+-/* 완료된 할 일: 글자 회색 + 가운데 줄 */
+ .TodoItem.isDone .content,
+ .TodoItem.isDone .date {
+     color: #aaa;
+     text-decoration: line-through;
+ }
+-
+-/* 체크박스도 회색으로 */
+ .TodoItem.isDone input[type="checkbox"] {
+     accent-color: #aaa;
+-}
+\ No newline at end of file
++}
+diff --git a/src/components/TodoList.css b/src/components/TodoList.css
+index 0b4ae77..a6ffe70 100644
+--- a/src/components/TodoList.css
++++ b/src/components/TodoList.css
+@@ -1,27 +1,31 @@
+ .TodoList {
++  margin: 0 30px;
+   display: flex;
+   flex-direction: column;
+-  gap: 20px;
++  gap: 16px;
+ }
+ 
+ .TodoList > h4 {
+-  color: #8B5E3C;
++  margin: 10px 0 0;
++  font-size: 18px;
++  color: #5C3A21;
+ }
+ 
+ .TodoList > input {
+   width: 100%;
+   border: none;
+-  border-bottom: 1px solid rgb(220, 220, 220);
+-  padding: 15px 0px;
++  border-bottom: 1px dashed #B9A587;
++  padding: 12px 0;
++  background-color: transparent;
+ }
+ 
+ .TodoList > input:focus {
+   outline: none;
+-  border-bottom: 1px solid #8B5E3C;
++  border-bottom: 1px solid #5C3A21;
+ }
+ 
+ .TodoList .todos-wrapper {
+   display: flex;
+   flex-direction: column;
+-  gap: 20px;
++  gap: 12px;
+ }
+diff --git a/src/index.css b/src/index.css
+index 56f931a..eb91f1c 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -1,3 +1,9 @@
++* {
++  box-sizing: border-box;
++}
++
+ body {
+-  background-color: #FBF7F1;
++  margin: 0;
++  background-color: #EFE6D8;
++  color: #3B2A1E;
+ }
+
+
+==================================================
+어떤 코드가 화면의 어디를 담당하는지 (구별용 설명)
+==================================================
+
+[전체 느낌]
+"책장" 콘셉트. 위쪽은 나무 선반, 아래 할 일 한 줄 한 줄은 책장에 꽂힌 책의 등(책등)처럼 보이게 함.
+기능(jsx)은 하나도 안 바꾸고 CSS만으로 모양을 바꿈.
+
+--------------------------------------------------
+1. index.html
+--------------------------------------------------
+<html lang="ko">
+  → 원래 "en"이었음. 한국어 페이지라고 알려 줌. 화면 모양에는 영향 없음.
+
+--------------------------------------------------
+2. src/index.css  (페이지 전체 바탕)
+--------------------------------------------------
+* { box-sizing: border-box; }
+  → 모든 상자의 width 안에 padding · border를 포함시킴. 크기 계산이 쉬워짐.
+
+body { margin: 0; }
+  → 브라우저 기본 여백(8px)을 없앰.
+
+body { background-color: #EFE6D8; }
+  → 카드 바깥, 페이지 전체 배경색. 연한 베이지(오래된 종이색).
+
+body { color: #3B2A1E; }
+  → 기본 글자색. 검정 대신 아주 진한 갈색이라 부드럽게 보임.
+
+--------------------------------------------------
+3. src/App.css  (가운데 흰 카드 전체)
+--------------------------------------------------
+width: 520px; margin: 40px auto;
+  → 카드 폭 520px, 위아래 40px 띄우고 가운데 정렬.
+
+padding-bottom: 30px;
+  → 카드 아래쪽 안 여백. (위쪽은 0 → 나무 띠가 카드 맨 위에 딱 붙게)
+
+display: flex; flex-direction: column; gap: 20px;
+  → Header / 입력칸 / 목록을 세로로 쌓고 사이를 20px씩 띄움.
+
+background-color: #FFFDF8;
+  → 카드 안쪽 바탕. 거의 흰색인데 살짝 따뜻한 종이색.
+
+border: 1px solid #D9C7AE; border-radius: 16px;
+  → 카드 테두리(연한 갈색 1px)와 둥근 모서리 16px.
+
+overflow: hidden;
+  → 카드 밖으로 나간 부분을 잘라 냄. 이게 있어야 위쪽 나무 띠의 모서리도 카드처럼 둥글게 잘림.
+
+--------------------------------------------------
+4. Header.css  (맨 위 나무색 띠 = 책장 윗판)
+--------------------------------------------------
+.Header { background-color: #5C3A21; }
+  → ★ 맨 위 나무색 띠의 색. 바꾸면 띠 전체 색이 바뀜.
+
+.Header { padding: 28px 30px 24px; }
+  → 띠 안쪽 여백(위 28 / 좌우 30 / 아래 24). 띠 두께가 여기서 정해짐.
+
+.Header { border-bottom: 8px solid #3E2614; }
+  → ★ 띠 아래 더 진한 8px 줄 = 선반 두께처럼 보이는 부분.
+
+.Header > h3 { margin: 0 0 6px; font-size: 16px; color: #E8C9A0; }
+  → "오늘의 독서 📚" 작은 제목. 연한 황토색, 아래 6px 띄움.
+
+.Header > h1 { margin: 0; font-size: 30px; letter-spacing: 1px; color: #F3E9DC; }
+  → 날짜(Thu Nov 26 2026). 크림색 30px, 글자 사이 1px 벌림.
+
+--------------------------------------------------
+5. TodoEditor.css  (책 제목 입력칸 + 담기 버튼)
+--------------------------------------------------
+.Editor { margin: 0 30px; }
+  → 카드 좌우에서 30px 안으로 들여 놓음. (App에 좌우 padding이 없어서 각자 줌)
+
+.Editor input { border: 1px solid #D9C7AE; border-radius: 8px; background-color: #FFFFFF; padding: 14px; }
+  → 입력칸 모양. 연한 갈색 테두리, 둥근 8px, 흰 바탕.
+
+.Editor input:focus { outline: none; border-color: #5C3A21; }
+  → 입력칸을 클릭했을 때 파란 기본 테두리를 없애고 나무색 테두리로.
+
+.Editor button { background-color: #5C3A21; color: #F3E9DC; border-radius: 8px; font-weight: 700; }
+  → "담기" 버튼. 나무색 바탕 + 크림색 굵은 글자.
+
+.Editor button { transition: background-color 0.2s; }
+.Editor button:hover { background-color: #3E2614; }
+  → 마우스를 올리면 0.2초 동안 더 진한 갈색으로 바뀜.
+
+--------------------------------------------------
+6. TodoList.css  (목록 제목 + 검색칸 + 목록 묶음)
+--------------------------------------------------
+.TodoList { margin: 0 30px; gap: 16px; }
+  → 입력칸과 같이 좌우 30px 들여 놓음. 제목 / 검색칸 / 목록 사이 16px.
+
+.TodoList > h4 { margin: 10px 0 0; font-size: 18px; color: #5C3A21; }
+  → "읽을 책 목록 📖" 제목. 나무색 18px.
+
+.TodoList > input { border-bottom: 1px dashed #B9A587; background-color: transparent; }
+  → 검색칸. 테두리 없이 아래에만 점선(dashed) 한 줄.
+
+.TodoList > input:focus { border-bottom: 1px solid #5C3A21; }
+  → 검색칸을 클릭하면 점선이 나무색 실선으로 바뀜.
+
+.TodoList .todos-wrapper { gap: 12px; }
+  → 책(할 일) 한 줄 한 줄 사이 간격 12px.
+
+--------------------------------------------------
+7. TodoItem.css  (책 한 권 = 할 일 한 줄)
+--------------------------------------------------
+[책 모양]
+.TodoItem { background-color: #FBF5EC; }
+  → 책 한 줄의 바탕색(크림).
+
+.TodoItem { border: 1px solid #E8DCCB; }
+  → 책 한 줄의 연한 테두리.
+
+.TodoItem { border-left: 10px solid #B5523B; }
+  → ★★ 왼쪽 굵은 색 띠 = 책등. 굵기는 10px. (색은 아래 nth-child가 덮어씀)
+
+.TodoItem { border-radius: 4px 10px 10px 4px; }
+  → 모서리 둥글기. 왼쪽(책등 쪽) 4px로 조금, 오른쪽 10px로 더 둥글게.
+    값 4개 = 왼쪽 위 → 오른쪽 위 → 오른쪽 아래 → 왼쪽 아래 (시계 방향)
+
+.TodoItem { padding: 14px 16px; gap: 14px; }
+  → 책 한 줄 안쪽 여백, 체크박스 / 제목 / 날짜 / 버튼 사이 14px.
+
+[마우스 올리면]
+.TodoItem { transition: transform 0.2s; }
+.TodoItem:hover { transform: translateX(6px); }
+  → 마우스를 올리면 0.2초 동안 오른쪽으로 6px 밀림 = 책장에서 책을 살짝 꺼내는 느낌.
+
+[★★ 책등 색 2가지]
+.TodoItem:nth-child(odd)  { border-left-color: #B5523B; }  → 1, 3, 5…번째 책 = 빨강
+.TodoItem:nth-child(even) { border-left-color: #4F7A5A; }  → 2, 4, 6…번째 책 = 초록
+  → odd = 홀수 번째, even = 짝수 번째. 책이 늘어나도 두 색이 계속 번갈아 나옴.
+  → 색을 바꾸고 싶으면 이 2줄의 색 코드만 바꾸면 됨.
+  → 새 책을 추가하면 맨 위에 들어가서 순서가 한 칸씩 밀림 → 색도 바뀌어 보임 (정상)
+
+[체크박스 · 글자]
+.TodoItem input[type="checkbox"] { width: 18px; height: 18px; accent-color: #5C3A21; }
+  → 체크박스 크기 18px, 체크하면 나무색.
+
+.TodoItem .content { flex: 1; font-size: 16px; }
+  → 책 제목. 남는 폭을 다 차지해서 날짜 · 버튼을 오른쪽으로 밀어냄.
+
+.TodoItem .date { font-size: 13px; color: #8A7663; }
+  → 날짜. 작고 흐린 갈색.
+
+[수정 버튼을 눌렀을 때 나오는 입력칸]
+.TodoItem input.content, .TodoItem input.date { padding: 6px 8px; border: 1px solid #D9C7AE; border-radius: 6px; background-color: #FFFFFF; }
+  → 수정 중일 때 제목 칸 · 날짜 칸 모양. 책 안에서 흰 칸으로 보이게.
+  → input.content = "input 태그이면서 class가 content" (붙여 쓰기)
+
+[수정 · 삭제 버튼]
+.btns-wrap { gap: 6px; }
+  → 두 버튼 사이 6px.
+
+.btns-wrap button { border: none; border-radius: 6px; padding: 5px 10px; font-size: 13px; color: #FFFFFF; }
+  → 두 버튼 공통 모양. 테두리 없이 둥근 6px, 흰 글자.
+
+.updateBtn { background-color: #5C3A21; }
+  → "수정" 버튼 색 = 나무색.
+
+.deleteBtn { background-color: #B5523B; }
+  → "삭제" 버튼 색 = 빨간 갈색 (책등 빨강과 같은 색).
+
+[다 읽은 책 = 체크한 줄]
+.TodoItem.isDone { border-left-color: #C8BBA8; background-color: #F4EFE7; }
+  → ★ 체크하면 책등 색이 회색으로, 바탕도 살짝 흐려짐.
+  → nth-child 규칙보다 "아래에" 써야 이김 (점수가 같으면 뒤에 쓴 게 이김).
+
+.TodoItem.isDone .content, .TodoItem.isDone .date { color: #aaa; text-decoration: line-through; }
+  → 체크한 책의 제목 · 날짜를 회색 + 가운데 줄.
+
+.TodoItem.isDone input[type="checkbox"] { accent-color: #aaa; }
+  → 체크한 책의 체크박스도 회색.
+
+==================================================
+색 코드 한눈에 보기
+==================================================
+#5C3A21  나무색 (머리띠 · 담기 버튼 · 목록 제목 · 수정 버튼 · 체크박스)
+#3E2614  진한 나무색 (머리띠 아래 선반 줄 · 담기 버튼 hover)
+#E8C9A0  연한 황토 ("오늘의 독서")
+#F3E9DC  크림 (날짜 글자 · 담기 버튼 글자)
+#EFE6D8  페이지 배경
+#FFFDF8  카드 바탕
+#FBF5EC  책 한 줄 바탕
+#D9C7AE  연한 갈색 테두리 (카드 · 입력칸)
+#E8DCCB  책 한 줄 테두리
+#B9A587  검색칸 점선
+#8A7663  날짜 글자
+#B5523B  책등 빨강 · 삭제 버튼
+#4F7A5A  책등 초록
+#C8BBA8  다 읽은 책 책등(회색)
+#F4EFE7  다 읽은 책 바탕

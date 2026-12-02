@@ -1,52 +1,77 @@
 .TodoItem {
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgb(240,240,240);
+    gap: 14px;
+    padding: 14px 16px;
+    background-color: #FBF5EC;
+    border: 1px solid #E8DCCB;
+    border-left: 10px solid #B5523B;
+    border-radius: 4px 10px 10px 4px;
+    transition: transform 0.2s;
 }
 
-.TodoItem input{
+.TodoItem:hover {
+    transform: translateX(6px);
 }
+
+.TodoItem:nth-child(odd) {
+    border-left-color: #B5523B;
+}
+.TodoItem:nth-child(even) {
+    border-left-color: #4F7A5A;
+}
+
 .TodoItem input[type="checkbox"]{
     cursor: pointer;
     width: 18px;
     height: 18px;
-    accent-color: #8B5E3C;
+    accent-color: #5C3A21;
 }
 .TodoItem .content {
     flex: 1;
+    font-size: 16px;
 }
 .TodoItem .date {
-    font-size: 14px;
-    color: gray;
+    font-size: 13px;
+    color: #8A7663;
 }
+
+.TodoItem input.content,
+.TodoItem input.date {
+    padding: 6px 8px;
+    border: 1px solid #D9C7AE;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+}
+
 .btns-wrap {
     display: flex;
-    gap: 10px;
+    gap: 6px;
 }
 .btns-wrap button {
     cursor: pointer;
-    font-size: 14px;
+    font-size: 13px;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     padding: 5px 10px;
-    color: #fff;
+    color: #FFFFFF;
 }
 .updateBtn {
-    background-color: rgb(83 180 45);
+    background-color: #5C3A21;
 }
 .deleteBtn {
-    background-color: rgb(219 48 48);
+    background-color: #B5523B;
 }
-/* 완료된 할 일: 글자 회색 + 가운데 줄 */
+
+.TodoItem.isDone {
+    border-left-color: #C8BBA8;
+    background-color: #F4EFE7;
+}
 .TodoItem.isDone .content,
 .TodoItem.isDone .date {
     color: #aaa;
     text-decoration: line-through;
 }
-
-/* 체크박스도 회색으로 */
 .TodoItem.isDone input[type="checkbox"] {
     accent-color: #aaa;
 }
