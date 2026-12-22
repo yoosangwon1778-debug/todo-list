@@ -1,5 +1,5 @@
-
-export const mockData = [
+import type { Todo } from "../../type"
+export const mockData: Todo[] = [
     {
         id: 0,
         isDone: false,

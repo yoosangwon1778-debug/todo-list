@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 import "./TodoList.css";
 import TodoItem from "./TodoItem";
 import { useTodoStore } from '../contexts/todo/TodoContext'
@@ -7,7 +7,7 @@ const TodoList = () => {
   const {todos}=useTodoStore()
   const [search, setSearch] = useState("")
 
-  const onChangeSearch = (e) => {
+  const onChangeSearch = (e: ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value)
   }
 
