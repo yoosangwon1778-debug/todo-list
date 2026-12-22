@@ -1,7 +1,8 @@
-import { ACTIONS } from "./actions";
+import { ACTIONS, type TodoAction } from "./actions";
+import type { Todo } from "../../type";
 
-export const todoReducer = (state, action) => {
-    console.log(action);
+
+export const todoReducer = (state: Todo[], action: TodoAction): Todo[] => {
 
     switch (action.type) {
         case (ACTIONS.INIT):

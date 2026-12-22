@@ -1,8 +1,9 @@
-import React, { useState } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import './TodoItem.css'
+import type { Todo } from '../type'
 import { useTodoStore } from '../contexts/todo/TodoContext'
 
-const toInputDate = (time) => {
+const toInputDate = (time: number) => {
   const d = new Date(time)
   const mm = String(d.getMonth() + 1).padStart(2, '0')
   const dd = String(d.getDate()).padStart(2, '0')
@@ -11,12 +12,14 @@ const toInputDate = (time) => {
 }
 
 
-const TodoItem = ({ id, isDone, content, date }) => {
+const TodoItem = ({ id, isDone, content, date }: Todo) => {
   const {updateTodo,deleteTodo,toggleTodo}=useTodoStore()
 
   const [isEdit, setIsEdit] = useState(false)
   const [editContent, setEditContent] = useState(content)
   const [editDate, setEditDate] = useState(toInputDate(date))
+
+  const onChangeCheck = () => toggleTodo(id)
 
   const onClickUpdate = () => {
     if (isEdit) {
@@ -30,19 +33,26 @@ const TodoItem = ({ id, isDone, content, date }) => {
     setIsEdit(!isEdit)
   }
 
+  const onKeyupEnter = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      onClickUpdate()
+    }
+  }
+
   const onClickDeleteButton =()=>{
     deleteTodo(id)
   }
 
   return (
     <div className={`TodoItem${isDone ? " isDone":""}`}>
-      <input type="checkbox" checked={isDone} onChange={()=>toggleTodo(id)} />
+      <input type="checkbox" checked={isDone} onChange={onChangeCheck} />
 
       {isEdit ? (
         <>
           <input
             type="text"
             className='content'
+            onKeyUp={onKeyupEnter}
             onChange={(e)=>setEditContent(e.target.value)}
             value={editContent} />
           <input
